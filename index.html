@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>바이브코딩으로 학습 퀴즈 만들기</title>
+    <style>
+        /* 전체 페이지 디자인 */
+        body { font-family: 'Malgun Gothic', sans-serif; background-color: #f0f4f8; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+
+        /* 네모 박스(카드) 공통 디자인 */
+        .card { 
+            background-color: #ffffff; 
+            border-radius: 12px; 
+            padding: 25px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            position: relative; 
+            border-left: 5px solid #ccc; 
+        }
+
+        /* 복사하기 버튼 공통 디자인 */
+        .copy-btn { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            color: white; 
+            border: none; 
+            padding: 8px 15px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: 0.3s;
+        }
+
+        /* --- 과목별 테마 색상 지정 --- */
+        .theme-kr { border-left-color: #4CAF50; }
+        .theme-kr .copy-btn { background-color: #4CAF50; }
+        .theme-kr .copy-btn:hover { background-color: #388E3C; }
+
+        .theme-ma { border-left-color: #2196F3; }
+        .theme-ma .copy-btn { background-color: #2196F3; }
+        .theme-ma .copy-btn:hover { background-color: #1976D2; }
+
+        .theme-en { border-left-color: #FF9800; }
+        .theme-en .copy-btn { background-color: #FF9800; }
+        .theme-en .copy-btn:hover { background-color: #F57C00; }
+
+        .theme-so { border-left-color: #9C27B0; }
+        .theme-so .copy-btn { background-color: #9C27B0; }
+        .theme-so .copy-btn:hover { background-color: #7B1FA2; }
+
+        .theme-sc { border-left-color: #E91E63; }
+        .theme-sc .copy-btn { background-color: #E91E63; }
+        .theme-sc .copy-btn:hover { background-color: #C2185B; }
+
+        /* 내부 텍스트 디자인 */
+        .content h3 { margin-top: 0; color: #2c3e50; }
+        .content ul { line-height: 1.8; padding-left: 20px; color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 바이브코딩으로 학습 퀴즈 만들기</h1>
+
+    <div class="card theme-kr">
+        <button class="copy-btn" onclick="copyText(this)">복사하기</button>
+        <div class="content">
+            <h3>국어 (9품사의 세계)</h3>
+            <ul>
+                <li><strong>체언 (명사, 대명사, 수사):</strong> 사물의 이름을 나타내는 명사, 이름을 대신 가리키는 대명사, 수량이나 순서를 나타내는 수사를 묶어서 부르는 말이다.</li>
+                <li><strong>용언 (동사, 형용사):</strong> 움직임을 나타내는 동사, 상태나 성질을 나타내는 형용사로, 문장 안에서 형태가 변하는 특징이 있다.</li>
+                <li><strong>수식언 (관형사, 부사):</strong> 다른 말을 꾸며주는 역할이다. 체언을 꾸미면 관형사, 주로 용언을 꾸미면 부사라고 한다.</li>
+                <li><strong>관계언 (조사):</strong> 단어들 뒤에 붙어 문법적 관계를 나타내거나 뜻을 더해준다.</li>
+                <li><strong>독립언 (감탄사):</strong> 놀람, 느낌, 부름 등을 독립적으로 나타내는 말이다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card theme-ma">
+        <button class="copy-btn" onclick="copyText(this)">복사하기</button>
+        <div class="content">
+            <h3>수학 (기본 도형과 평면 도형)</h3>
+            <ul>
+                <li><strong>도형의 3요소:</strong> 도형을 구성하는 가장 기본이 되는 세 가지는 점, 선, 면이다.</li>
+                <li><strong>맞꼭지각:</strong> 두 직선이 교차할 때 마주 보는 각을 말하며, 두 맞꼭지각의 크기는 항상 서로 같다.</li>
+                <li><strong>평행선의 성질:</strong> 서로 평행한 두 직선이 다른 한 직선과 만날 때 생기는 동위각과 엇각의 크기는 각각 같다.</li>
+                <li><strong>다각형의 내각:</strong> 삼각형의 세 내각의 크기 합은 항상 180도이고, 사각형의 네 내각의 크기 합은 항상 360도이다.</li>
+                <li><strong>부채꼴:</strong> 원의 중심에서 원 위의 두 점을 연결한 피자 조각 모양의 도형을 말하며, 반지름 2개와 호 1개로 이루어져 있다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card theme-en">
+        <button class="copy-btn" onclick="copyText(this)">복사하기</button>
+        <div class="content">
+            <h3>영어 (테마별 필수 영단어)</h3>
+            <ul>
+                <li><strong>감정과 성격:</strong> 'nervous'는 시험이나 발표를 앞두고 '긴장한' 상태를, 'confident'는 스스로를 믿는 '자신감 있는' 상태를, 'outgoing'은 사람들과 어울리기 좋아하는 '외향적인' 성격을 뜻한다.</li>
+                <li><strong>자연과 환경:</strong> 'environment'는 우리가 살아가는 '환경'을, 'pollution'은 환경이 더러워지는 '오염'을, 'recycle'은 쓰레기를 다시 자원으로 만드는 '재활용하다'라는 뜻의 동사이다.</li>
+                <li><strong>학교와 학습:</strong> 'improve'는 실력이나 성적을 '향상시키다'를, 'concentrate'는 한 가지 일에 '집중하다'를, 'achieve'는 노력하여 목표를 '성취하다'라는 의미를 가진다.</li>
+                <li><strong>일상과 소비:</strong> 'customer'는 가게에서 물건을 사는 '고객'을, 'receipt'는 물건을 사고받는 '영수증'을, 'discount'는 원래 가격보다 싸게 파는 '할인'을 의미한다.</li>
+                <li><strong>여행과 이동:</strong> 'destination'은 여행이나 이동의 최종 '목적지'를, 'passenger'는 버스나 비행기 등에 탑승한 '승객'을, 'luggage'는 여행할 때 챙기는 '수하물'이나 '짐'을 뜻한다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card theme-so">
+        <button class="copy-btn" onclick="copyText(this)">복사하기</button>
+        <div class="content">
+            <h3>사회 (내가 사는 세계 - 기후와 지형)</h3>
+            <ul>
+                <li><strong>위도와 경도:</strong> 지구상의 위치를 정확히 나타내기 위해 가상의 선을 그었는데, 가로선을 위도, 세로선을 경도라고 한다.</li>
+                <li><strong>적도:</strong> 위도의 기준이 되는 가장 긴 가로선으로 위도 0도이다. 적도를 기준으로 북반구, 남반구로 나눈다.</li>
+                <li><strong>열대 기후:</strong> 적도 주변 지역에서 나타나며, 일 년 내내 기온이 높고 비가 많이 내리는 특징이 있다.</li>
+                <li><strong>건조 기후:</strong> 비가 내리는 양보다 증발하는 양이 더 많아, 사막이나 넓은 풀밭인 스텝이 나타나는 기후이다.</li>
+                <li><strong>온대 기후:</strong> 봄, 여름, 가을, 겨울의 사계절이 뚜렷하며, 우리나라가 여기에 속해 사람들이 살기 가장 좋은 기후이다.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card theme-sc">
+        <button class="copy-btn" onclick="copyText(this)">복사하기</button>
+        <div class="content">
+            <h3>과학 (지구의 내부 구조)</h3>
+            <ul>
+                <li><strong>지권:</strong> 지구의 표면과 지구 내부를 모두 합친 것을 말하며, 깊이에 따라 크게 4개의 층으로 나눈다.</li>
+                <li><strong>지각:</strong> 지구의 가장 겉부분으로 단단한 암석으로 이루어져 있으며, 4개의 층 중 두께가 가장 얇다.</li>
+                <li><strong>맨틀:</strong> 지각 아래부터 깊이 약 2,900km까지의 층으로, 지구 전체 부피의 약 80%를 차지하는 가장 거대한 층이다.</li>
+                <li><strong>외핵:</strong> 맨틀 아래에 있는 층으로 철과 니켈처럼 무거운 물질로 이루어져 있으며, 유일하게 액체 상태일 것으로 추정된다.</li>
+                <li><strong>내핵:</strong> 지구의 가장 중심부에 위치하며, 고체 상태이다.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    function copyText(button) {
+        const contentDiv = button.nextElementSibling;
+        const textToCopy = contentDiv.innerText;
+
+        const tempTextArea = document.createElement("textarea");
+        tempTextArea.value = textToCopy;
+        
+        tempTextArea.style.position = "absolute";
+        tempTextArea.style.left = "-9999px";
+        document.body.appendChild(tempTextArea);
+
+        tempTextArea.select();
+        tempTextArea.setSelectionRange(0, 99999); 
+
+        try {
+            document.execCommand('copy');
+            alert("✅ 내용이 복사되었습니다!\nAI 프롬프트 창에 붙여넣기(Ctrl+V) 하세요.");
+        } catch (err) {
+            alert("복사에 실패했습니다. 직접 드래그해서 복사해주세요.");
+        }
+
+        document.body.removeChild(tempTextArea);
+    }
+</script>
+
+</body>
+</html>
